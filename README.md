@@ -1,26 +1,34 @@
-# Hairball Arena
+# Hairball Arena — Multiplayer Update
 
-Originele standalone 3D-browsergame: verzamel snippers, groei, krijg meer haren in je kapsel en verslind kleinere haarballen. Bereik 900 massa en vind de gouden eindbal (jouw aangeleverde afbeelding is onderdeel van de game). Na de verzameling kun je als de eindbal verder spelen.
+De vorige Chaos Update blijft beschikbaar als solo-modus. Nieuw: online kamers met maximaal 12 menselijke spelers, gezamenlijke arena, bots (optioneel), ranglijst, gesynchroniseerde snippers, power-ups, brullen, springen, tekstballonnen, botsingen en echte servergestuurde massa. Herstart na je dood in dezelfde kamer. Iedere speler kan bij 900 massa zijn eigen eindbal verzamelen. De tijdrace stopt na drie minuten; opnieuw starten begint een nieuwe ronde voor de hele kamer.
 
-## Op GitHub zetten
+## Installatie op Render (belangrijk)
 
-1. Maak op GitHub een nieuwe openbare repository, bijvoorbeeld `hairball-arena`.
-2. Pak het ZIP-bestand uit en upload alle bestanden en de map `assets` naar de hoofdmap van de repository. Zorg dat `index.html` direct in de hoofdmap staat (geen extra map eromheen).
-3. Klik op Commit changes.
-4. Ga naar Settings → Pages → Build and deployment → Deploy from a branch.
-5. Kies main en / (root) en klik Save.
-6. Wacht tot GitHub de link toont. Open de link op je computer of telefoon.
+Online spelen vereist een **Web Service**, geen Static Site of GitHub Pages. Een statische website kan alleen de solo-modus draaien. De multiplayer-server en bestanden zitten bij elkaar in deze ZIP. Geen externe database, npm-dependencies of API-sleutel nodig.
 
-Geen server, installatie, API-sleutel of npm nodig. Je kunt `index.html` lokaal openen of de map via een eenvoudige HTTP-server testen.
+1. Pak de ZIP uit en upload alle bestanden, inclusief assets, naar de hoofdmap van je GitHub-repository balzakker.
+2. Open Render, maak een **Web Service** aan (of gebruik je bestaande Node Web Service) en verbind de repository.
+3. Kies:
+   - Runtime: Node
+   - Branch: main
+   - Root Directory: leeg (index.html moet in de hoofdmap staan)
+   - Build Command: npm install && npm run build
+   - Start Command: npm start
+4. Deploy. De server bindt automatisch aan de PORT van Render.
+5. Open de URL van de Web Service. Als je een oude Static Site hebt, gebruik dan de URL van de nieuwe Web Service.
+
+Voor lokaal testen: open de map in een terminal, voer npm start uit, bezoek http://localhost:3000 in twee aparte browservensters.
+
+## Samen spelen
+
+- Vul een naam in. Kies spelmodus, huidskleur, kapsel, aantal bots.
+- Druk op **Online spelen → Kamer maken**. Privékamer is optioneel; openbare kamers zijn zichtbaar in de lijst.
+- Geef de 6-tekens-kamercode aan je vriend. Laat hem dezelfde website openen, online spelen kiezen en de code invullen.
+- De code en het aantal spelers staan tijdens het spel rechtsboven. Op de minimap zijn andere menselijke spelers blauw.
+- Het online pauzemenu pauzeert jouw bediening, niet de gedeelde arena.
+- Na doodgaan kun je opnieuw in dezelfde kamer beginnen. De kamers zijn tijdelijk: bij vertrek van de laatste speler of na een server-herstart verdwijnen ze. Niet bedoeld als grootschalige permanente server.
 
 ## Besturing
 
-- PC: WASD/pijltjes bewegen in de richting van de camera, Q/E draaien, muis slepen om vrij te draaien, Shift om te boosten. Esc pauzeert.
-- Mobiel: linker joystick beweegt, sleep op het veld om de camera te draaien; BOOST om tijdelijk sneller te worden.
-- Kies een huidskleur en botmoeilijkheid in het menu.
-- Bots zijn lokale tegenstanders, geen echte online multiplayer. Er is bescherming direct na je spawn. Je moet ten minste 25% meer massa hebben om een andere bal te verslinden.
-- Je record en naam blijven lokaal in de browser.
-- De finale-vorm heeft jouw afbeelding; je kunt na het winnen doorgaan.
-- WebGL is nodig. Chrome, Edge en Safari met hardwareversnelling zijn aanbevolen.
-
-De game gebruikt eigen eenvoudige 3D-modellen en een eigen arena, en is niet verbonden met Fred's Madness.
+PC: WASD/pijltjes, Q/E of slepen om de camera te draaien; muiswiel zoomt op pc, Shift boost, R brul, Spatie spring, T praat, Esc menu.
+Mobiel: joystick en vier knoppen. Slepen draait de camera. Onbedoeld knijpen, dubbeltik-zoom, tekstmarkering, lange-drukmenu en slepen van afbeeldingen worden tegengegaan. Naam- en codevelden blijven bewust bewerkbaar. De OS-toegankelijkheidszoom valt buiten de controle van de website.

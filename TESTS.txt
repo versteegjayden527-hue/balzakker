@@ -1,6 +1,7 @@
-Gecontroleerd:
-- JavaScript syntax (Node.js).
-- Logische tests met nagebootste browser/WebGL-aanroepen: start, vooruit/zijwaarts bewegen, boostverbruik, massa verhogen, kleinere bot verslinden, grotere bal verslindt speler, eindbal verschijnt bij 900 massa, verzamelen, doorgaan als eindbal, pauze/herstart/menu.
-- Vertex- en fragmentshader gecompileerd en gelinkt met OpenGL ES 2.0 (Mesa software-rendering).
-- 3D-scène statisch gerenderd via opgenomen render-aanroepen: geen OpenGL-fout; speler, haren, bots, snippers en arena visueel bekeken.
-- De echte Chromium-browser kon niet starten in de werkomgeving. Desktop- en mobiele browserbesturing zijn daardoor niet live getest.
+Geslaagd in deze versie:
+- Node syntaxcontrole en npm run build.
+- Verificatie van bestaande solo-modus (start, beweging, eten, boost, brul, sprong, power-ups, opdrachten, eindbal, dood/herstart).
+- Serverlogica: openbare/privécodekamers, eigen sessietokens, gedeelde massa, afname gezamelijke snippers/delta, brul/stun/cooldown, verslinden van andere speler, respawn in dezelfde kamer, eindbal, tijdrace/herstart en lege kamer-opruiming.
+- Werkelijke lokale HTTP-integratie met twee afzonderlijke netwerkclients: beiden joinen dezelfde kamer, zien beweging en spraak van andere spelers, sessies verlaten, bestanden laden.
+- Client-script met nagebootste browser: snapshotverwerking, render-aanroepen, mobiele joystick zichtbaar, echte servergestuurde brul, dood en respawn, verlaten kamer, handlers voor selectie/dubbeltik/pinch en invoerveld-uitzondering.
+- Geen live iPhone/Safari-test of Render-deploy: fysieke mobiele browser en eigen Render-account niet beschikbaar. De blokkerende handlers en CSS zijn voorbereid en getest op logica; OS-toegankelijkheidszoom kan niet geblokkeerd worden.
