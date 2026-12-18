@@ -1,7 +1,10 @@
-Geslaagd in deze versie:
-- Node syntaxcontrole en npm run build.
-- Verificatie van bestaande solo-modus (start, beweging, eten, boost, brul, sprong, power-ups, opdrachten, eindbal, dood/herstart).
-- Serverlogica: openbare/privécodekamers, eigen sessietokens, gedeelde massa, afname gezamelijke snippers/delta, brul/stun/cooldown, verslinden van andere speler, respawn in dezelfde kamer, eindbal, tijdrace/herstart en lege kamer-opruiming.
-- Werkelijke lokale HTTP-integratie met twee afzonderlijke netwerkclients: beiden joinen dezelfde kamer, zien beweging en spraak van andere spelers, sessies verlaten, bestanden laden.
-- Client-script met nagebootste browser: snapshotverwerking, render-aanroepen, mobiele joystick zichtbaar, echte servergestuurde brul, dood en respawn, verlaten kamer, handlers voor selectie/dubbeltik/pinch en invoerveld-uitzondering.
-- Geen live iPhone/Safari-test of Render-deploy: fysieke mobiele browser en eigen Render-account niet beschikbaar. De blokkerende handlers en CSS zijn voorbereid en getest op logica; OS-toegankelijkheidszoom kan niet geblokkeerd worden.
+Gecontroleerd:
+- npm run build / JavaScript syntax van server, gedeelde data en game.
+- Bestaande solo-regressies: beweging, boost, brul, sprong, bots, massa, powers, opdrachten, eindbal, dood/herstart, tijdmodus.
+- Alle tien nieuwe figuren in solo: verzamelen, massa/krachten, lokaal album, medaille, emote-cooldown, draw-aanroepen voor ieder 3D-model.
+- Werkelijke OpenGL ES software-render met alle tien nieuwe modellen in beeld; visueel gecontroleerd, GL-foutcode 0.
+- Bestaande server- en echte HTTP-multiplayerregressies met twee clients: kamers, beweging, eten, herstart, score.
+- Nieuwe online serverlogica: 18 pickups in Brainrot-modus, verzamelen van alle tien typen, gedeelde locaties, sound-event naar andere nabije speler, cooldown, invasie en behoud van alle figuren.
+- Echte HTTP-requests: alle 10 MP3's en brainrot-data.js laden; ffprobe bevestigt geldige geluidsbestanden (circa 2–4 seconden).
+- Mobiele selectie/pinch/dubbeltik-handlers logisch getest via eerder gebruikte nagebootste browser; invoervelden blijven bewerkbaar.
+- Geen live iPhone/Safari-test of Render-deploy. Geluid als MP3 gegenereerd en bestandstechnisch geverifieerd; echte luidspreker-/browsertest niet mogelijk.

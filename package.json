@@ -1,11 +1,11 @@
 {
-  "name": "hairball-arena-online",
-  "version": "3.0.0",
+  "name": "hairball-arena-brainrot",
+  "version": "4.0.0",
   "private": true,
   "description": "Standalone 3D browsergame",
   "scripts": {
     "start": "node server.js",
-    "build": "node --check game.js && node --check server.js && node --check online-room.js"
+    "build": "node --check game.js && node --check server.js && node --check online-room.js && node --check brainrot-data.js"
   },
   "engines": { "node": ">=18" }
 }

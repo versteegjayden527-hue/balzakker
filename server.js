@@ -1,7 +1,8 @@
 "use strict";
 const http=require("node:http"),fs=require("node:fs"),path=require("node:path"),zlib=require("node:zlib"),game=require("./online-room");
-const assets=new Map([["/","index.html"],["/index.html","index.html"],["/style.css","style.css"],["/game.js","game.js"],["/assets/final-ball.webp","assets/final-ball.webp"]]);
-const types={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"application/javascript; charset=utf-8",".webp":"image/webp"};
+const assets=new Map([["/","index.html"],["/index.html","index.html"],["/style.css","style.css"],["/game.js","game.js"],["/brainrot-data.js","brainrot-data.js"],["/assets/final-ball.webp","assets/final-ball.webp"]]);
+for(const c of require("./brainrot-data").characters)assets.set("/assets/sounds/"+c.id+".mp3","assets/sounds/"+c.id+".mp3");
+const types={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"application/javascript; charset=utf-8",".webp":"image/webp",".mp3":"audio/mpeg"};
 const JSONHeaders={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
 function json(res,status,body){if(res.writableEnded)return;let bytes=Buffer.from(JSON.stringify(body));if(bytes.length>1600&&/\bgzip\b/.test(res.req.headers["accept-encoding"]||"")){bytes=zlib.gzipSync(bytes,{level:3});res.writeHead(status,{...JSONHeaders,"Content-Encoding":"gzip","Vary":"Accept-Encoding","Content-Length":bytes.length})}else res.writeHead(status,{...JSONHeaders,"Content-Length":bytes.length});res.end(bytes)}
 function read(req){return new Promise((resolve,reject)=>{let buf="",size=0;req.on("data",chunk=>{size+=chunk.length;if(size>4096){reject(Error("Bericht te groot"));req.resume();return}buf+=chunk});req.on("end",()=>{try{let b=JSON.parse(buf||"{}");if(!b||typeof b!=="object"||Array.isArray(b))throw Error();resolve(b)}catch{reject(Error("Ongeldig bericht"))}});req.on("error",reject)})}
