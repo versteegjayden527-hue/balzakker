@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#131b2b"><title>Hairball Arena</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" aria-label="3D speelveld"></canvas><canvas id="labels" aria-hidden="true"></canvas>
+<div id="loadError" hidden>WebGL is niet beschikbaar. Probeer Chrome, Edge of Safari met hardwareversnelling.</div>
+<header id="hud" hidden>
+ <div class="top-left"><div class="brand"><i></i> HAIRBALL <b>ARENA</b></div><div class="player-card"><span>JOUW MASSA</span><strong id="mass">12</strong><small id="hair">1 haar</small><div class="progress"><div id="fill"></div></div><div id="goalText">Eindbal bij 900 massa</div></div></div>
+ <div id="leaderboard" class="glass"><div class="leader-head">RANGLIJST <span id="rank">#1</span></div><div id="leaders"></div></div>
+ <div class="top-right"><button id="pauseBtn" class="icon-btn" aria-label="Pauze">Ⅱ</button><button id="soundBtn" class="icon-btn" aria-label="Geluid aan of uit">♪</button></div>
+</header>
+<div id="toast" role="status"></div>
+<div id="target" hidden><span>✦</span> <b>EINDBAL</b> <small id="targetDistance"></small></div>
+<div id="bottomHud" hidden><div class="map-wrap"><canvas id="map" width="160" height="160"></canvas><div>ARENA</div></div><div class="hint">WASD / pijlen · draaien met Q/E of slepen · <b>SHIFT</b> boost</div><div class="actions"><button id="boost" class="action"><span>↟</span>BOOST<div id="boostFill"></div></button></div></div>
+<div id="touch" hidden><div id="stick" aria-label="Bewegen"><div id="stickCenter"></div></div></div>
+<div id="menu" class="overlay">
+ <div class="home">
+  <div class="hero-copy"><div class="brand"><i></i> HAIRBALL <b>ARENA</b></div><div class="eyebrow">3D SURVIVAL ARENA</div><h1>GROEI.<br>VERSLIND.<br><em>ONTWIKKEL.</em></h1><p>Begin met één gigantische haar. Verzamel kleurige snippers, verslind kleinere haarballen en word het grootste monster van de arena.</p>
+  <form id="startForm"><label for="name">Jouw spelersnaam</label><div class="formrow"><input id="name" maxlength="18" placeholder="Jouw naam" autocomplete="off" required><button type="submit" class="primary">SPEEL <span>→</span></button></div></form>
+  <div class="options"><label for="difficulty">Bots <select id="difficulty"><option value="easy">Makkelijk</option><option value="normal" selected>Normaal</option><option value="hard">Moeilijk</option></select></label><div class="swatch-group" id="skins" aria-label="Huidskleur"></div></div>
+  <div class="controls"><div><b>PC</b> WASD · Q/E · Shift</div><div><b>Mobiel</b> Joystick · slepen · boost</div></div></div>
+  <div class="end-card"><div class="end-label"><span>✦</span> DE LEGENDARISCHE EINDBAL</div><div class="art"><img src="assets/final-ball.webp" alt="De door jou aangeleverde eindbal"></div><div class="end-info"><div><strong>De ultieme vorm</strong><small>Bereik 900 massa en verzamel de eindbal.</small></div><span class="star">✦</span></div></div>
+ </div>
+ <footer>Onafhankelijke browsergame <span>•</span> Speel tegen bots, geen account nodig</footer>
+</div>
+<div id="modal" class="overlay centered" hidden><div class="dialog"><div id="modalIcon" class="modal-icon">Ⅱ</div><h2 id="modalTitle">Gepauzeerd</h2><p id="modalText"></p><div id="resultImage" hidden><img src="assets/final-ball.webp" alt="Eindbal verzameld"></div><div class="dialogButtons"><button id="resume" class="primary">Verder spelen</button><button id="restart" class="secondary">Opnieuw</button><button id="homeBtn" class="secondary">Hoofdmenu</button></div></div></div>
+<script src="game.js"></script>
+</body></html>

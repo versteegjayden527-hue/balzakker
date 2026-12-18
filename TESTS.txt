@@ -1,0 +1,6 @@
+Gecontroleerd:
+- JavaScript syntax (Node.js).
+- Logische tests met nagebootste browser/WebGL-aanroepen: start, vooruit/zijwaarts bewegen, boostverbruik, massa verhogen, kleinere bot verslinden, grotere bal verslindt speler, eindbal verschijnt bij 900 massa, verzamelen, doorgaan als eindbal, pauze/herstart/menu.
+- Vertex- en fragmentshader gecompileerd en gelinkt met OpenGL ES 2.0 (Mesa software-rendering).
+- 3D-scène statisch gerenderd via opgenomen render-aanroepen: geen OpenGL-fout; speler, haren, bots, snippers en arena visueel bekeken.
+- De echte Chromium-browser kon niet starten in de werkomgeving. Desktop- en mobiele browserbesturing zijn daardoor niet live getest.
